@@ -1,16 +1,52 @@
-# React + Vite
+# 🚀 Muhamad Rahmat Fadila — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portofolio profesional **Muhamad Rahmat Fadila** — *Full Stack Web Developer*, *AI-Assisted Web & Mobile Developer*, *Desktop & Android TV Developer*, serta *IT Support & Network Specialist*.
 
-Currently, two official plugins are available:
+Didesain dengan estetika modern, responsif, dan interaktif menggunakan React + Vite, mengusung arsitektur komponen modular dan performa tinggi.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🛠️ Tech Stack & Ekosistem
+- **Frontend Framework:** React 19 + Vite
+- **Styling:** Modular Modern CSS & Custom Color Tokens
+- **Icons:** Lucide Icons & SVG Sprites
+- **Deployment:** Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## 🌟 Fitur Utama Portofolio
+- **Hero & Dynamic Showcase:** Menampilkan profil, statistik pencapaian, dan tautan langsung ke media sosial & kontak.
+- **Selected Projects (5 Pilar Utama):**
+  1. *Pembuatan Website (Perusahaan & Custom Projects)* — Full Stack Web Development
+  2. *Mobile Application Development* — Android & Cross-Platform Apps
+  3. *Desktop Application Development* — Sistem Kasir POS & Aplikasi Windows
+  4. *Konfigurasi Server & Cloud Infrastructure* — Linux Server, Nginx, AWS, Alibaba Cloud, MikroTik & Cisco
+  5. *IT Consultant & Infrastructure Solutions* — Konsultasi IT, Android TV/IPTV, Integrasi EDC/POS, Zero Downtime
+- **Interactive Project Modal:** Menampilkan detail case study, kategori, dan teknologi yang digunakan.
+- **Direct Contact System:** Terhubung langsung via WhatsApp, Email, dan formulir pesan.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## 💻 Menjalankan Secara Lokal
+
+```bash
+# Clone repository
+git clone https://github.com/mrahmatfadila/my-portfolio.git
+
+# Masuk ke direktori
+cd my-portfolio
+
+# Install dependensi
+npm install
+
+# Jalankan server pengembangan lokal
+npm run dev
+```
+
+---
+
+## 📬 Kontak & Informasi
+- **Email:** [mrahmatfadila@gmail.com](mailto:mrahmatfadila@gmail.com)
+- **WhatsApp:** [+62 813-8895-4369](https://wa.me/6281388954369)
+- **LinkedIn:** [Muhamad Rahmat Fadila](https://www.linkedin.com/in/muhamad-rahmat-fadila)
+- **GitHub:** [mrahmatfadila](https://github.com/mrahmatfadila)
