@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { X, Send, CheckCircle2, MessageCircle, Mail, Loader2, AlertCircle } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
-export default function ContactModal({ isOpen, onClose, initialService = "Network & SysAdmin" }) {
+export default function ContactModal({ isOpen, onClose, initialService = "IT Support & Multi-Store Infrastructure (T2 & T3)" }) {
   const { personal } = portfolioData;
 
   const [formData, setFormData] = useState({
@@ -25,23 +25,24 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
   if (!isOpen) return null;
 
   const servicesList = [
-    "Pembuatan Website (Perusahaan & Custom Project)",
-    "Mobile Application Development",
-    "Desktop Application Development",
-    "Konfigurasi Server & Cloud Infrastructure",
-    "IT Consultant & Infrastructure Solutions",
-    "Android TV / IPTV Hospitality Setup",
+    "IT Support & Multi-Store Infrastructure (T2 & T3)",
+    "Full Stack Web Application Development",
+    "Internal Enterprise Tools (Next.js & PostgreSQL)",
+    "Network Engineering (MikroTik / Ruijie / Cisco)",
+    "UI/UX Design & Prototyping (Figma)",
+    "Android TV & Hospitality IPTV Setup",
+    "Database Management & Business ERP Support",
     "General IT Consultation / Hiring Inquiry",
   ];
 
   // Helper to construct formatted text
   const getFormattedMessage = () => {
-    return `Halo Rahmat, saya ${formData.name || "Klien"}.\n\nSaya tertarik dengan layanan: *${formData.service}*\nEmail: ${formData.email || "-"}\nNo. HP: ${formData.phone || "-"}\n\nDetail Kebutuhan/Proyek:\n${formData.message || "Saya ingin berdiskusi mengenai proyek / kebutuhan IT."}`;
+    return `Hello Rahmat, I am ${formData.name || "Client"}.\n\nI am reaching out regarding: *${formData.service}*\nEmail: ${formData.email || "-"}\nPhone: ${formData.phone || "-"}\n\nProject / Inquiry Details:\n${formData.message || "I would like to discuss potential collaboration or IT requirements."}`;
   };
 
   // WhatsApp Sender
   const handleSendWhatsApp = () => {
-    const rawNumber = personal.whatsappNumber || "6281234567890";
+    const rawNumber = personal.whatsappNumber || "6281388954369";
     const cleanNumber = rawNumber.replace(/[^0-9]/g, "");
     const encodedText = encodeURIComponent(getFormattedMessage());
     window.open(`https://wa.me/${cleanNumber}?text=${encodedText}`, "_blank");
@@ -49,10 +50,10 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
 
   // Email Direct Sender (Mailto)
   const handleSendEmail = () => {
-    const targetEmail = personal.email || "m.rahmatfadila@gmail.com";
-    const subject = encodeURIComponent(`[Inquiry Portfolio] ${formData.service} - dari ${formData.name || "Partner"}`);
+    const targetEmail = personal.email || "mrahmatfadila@gmail.com";
+    const subject = encodeURIComponent(`[Portfolio Inquiry] ${formData.service} - from ${formData.name || "Partner"}`);
     const body = encodeURIComponent(
-      `Halo Muhamad Rahmat Fadila,\n\nNama: ${formData.name}\nEmail: ${formData.email}\nNo. HP/WA: ${formData.phone || "-"}\nLayanan: ${formData.service}\n\nDetail Kebutuhan/Proyek:\n${formData.message}\n\nSalam,\n${formData.name}`
+      `Hello Muhamad Rahmat Fadila,\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || "-"}\nService / Area: ${formData.service}\n\nProject / Inquiry Details:\n${formData.message}\n\nBest regards,\n${formData.name}`
     );
     window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
   };
@@ -114,10 +115,10 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
         {submitStatus === "success" ? (
           <div className="modal-success-state">
             <CheckCircle2 size={56} color="#10B981" />
-            <h3 className="modal-title font-serif">Pesan Berhasil Diproses!</h3>
+            <h3 className="modal-title font-serif">Inquiry Prepared Successfully!</h3>
             <p className="modal-desc">
-              Terima kasih, <strong>{formData.name || "Bapak/Ibu"}</strong>. Pesan mengenai layanan{" "}
-              <strong>{formData.service}</strong> telah disiapkan untuk dikirim ke email Rahmat.
+              Thank you, <strong>{formData.name || "there"}</strong>. Your inquiry regarding{" "}
+              <strong>{formData.service}</strong> has been generated and ready to deliver to Rahmat.
             </p>
 
             <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "10px", width: "100%" }}>
@@ -128,7 +129,7 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                 style={{ padding: "12px", fontSize: "0.9rem", background: "#25D366", borderColor: "#25D366", gap: "8px" }}
               >
                 <MessageCircle size={18} />
-                <span>Kirimkan Juga Salinan via WhatsApp</span>
+                <span>Send Copy via WhatsApp</span>
               </button>
 
               <button
@@ -140,7 +141,7 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                 className="btn-secondary"
                 style={{ padding: "11px", fontSize: "0.88rem" }}
               >
-                <span>Selesai & Tutup</span>
+                <span>Done & Close</span>
               </button>
             </div>
           </div>
@@ -151,17 +152,17 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
             </div>
             <h3 className="modal-title font-serif">Let's Connect & Collaborate</h3>
             <p className="modal-desc">
-              Punya kebutuhan infrastruktur IT, instalasi jaringan, atau pengembangan web/mobile? Silakan isi formulir di bawah ini.
+              Have an enterprise IT infrastructure challenge, multi-store support need, or full stack web development project? Feel free to reach out.
             </p>
 
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label htmlFor="name">Your Name / Nama Lengkap</label>
+                <label htmlFor="name">Full Name</label>
                 <input
                   id="name"
                   type="text"
                   required
-                  placeholder="e.g. Budi Santoso / HR Manager"
+                  placeholder="e.g. John Doe / Hiring Manager"
                   className="form-input"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -175,7 +176,7 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                     id="email"
                     type="email"
                     required
-                    placeholder="budi@example.com"
+                    placeholder="john@example.com"
                     className="form-input"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -183,11 +184,11 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="phone">WhatsApp / No. HP (Optional)</label>
+                  <label htmlFor="phone">Phone / WhatsApp (Optional)</label>
                   <input
                     id="phone"
                     type="tel"
-                    placeholder="0812xxxxxxx"
+                    placeholder="+62 812-xxxx-xxxx"
                     className="form-input"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -196,7 +197,7 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
               </div>
 
               <div className="form-group">
-                <label htmlFor="service">Interested Service / Layanan yang Dibutuhkan</label>
+                <label htmlFor="service">Interested Service / Focus Area</label>
                 <select
                   id="service"
                   className="form-input"
@@ -218,7 +219,7 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                   id="message"
                   required
                   rows="3"
-                  placeholder="Jelaskan kebutuhan jaringan, IT support, perbaikan CCTV/POS/EDC, atau proyek aplikasi yang ingin dikembangkan..."
+                  placeholder="Detail your requirements for IT support, network cabling, CCTV/POS integration, web application, or employment opportunities..."
                   className="form-textarea"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -236,7 +237,7 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                   {isSubmitting ? (
                     <>
                       <Loader2 size={16} className="animate-spin" />
-                      <span>Mengirim Pesan...</span>
+                      <span>Sending Message...</span>
                     </>
                   ) : (
                     <>
@@ -252,22 +253,22 @@ export default function ContactModal({ isOpen, onClose, initialService = "Networ
                     type="button"
                     onClick={handleSendWhatsApp}
                     className="btn-secondary"
-                    style={{ fontSize: "0.84rem", padding: "10px 14px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
-                    title="Kirim pesan langsung ke WhatsApp Rahmat"
+                    style={{ fontSize: "0.85rem", gap: "6px", padding: "10px 8px" }}
+                    title="Direct WhatsApp Chat"
                   >
-                    <MessageCircle size={15} color="#25D366" />
-                    <span>via WhatsApp</span>
+                    <MessageCircle size={16} color="#25D366" />
+                    <span>WhatsApp</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleSendEmail}
                     className="btn-secondary"
-                    style={{ fontSize: "0.84rem", padding: "10px 14px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
-                    title="Kirim langsung ke Email Rahmat"
+                    style={{ fontSize: "0.85rem", gap: "6px", padding: "10px 8px" }}
+                    title="Open Direct Email Client"
                   >
-                    <Mail size={15} color="#D96A43" />
-                    <span>via Email</span>
+                    <Mail size={16} color="#D96A43" />
+                    <span>Direct Email</span>
                   </button>
                 </div>
               </div>

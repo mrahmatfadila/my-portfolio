@@ -11,8 +11,7 @@ export default function Navbar({ onOpenContact }) {
   const navItems = [
     { id: "home", label: "Home" },
     { id: "about", label: "About" },
-    { id: "services", label: "Services" },
-    { id: "work", label: "Projects" },
+    { id: "services", label: "Skills" },
     { id: "experience", label: "Experience" },
     { id: "certifications", label: "Certifications" },
     { id: "contact", label: "Contact" },
@@ -42,7 +41,13 @@ export default function Navbar({ onOpenContact }) {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      const navOffset = 58;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
     }
   };
 
@@ -70,7 +75,7 @@ export default function Navbar({ onOpenContact }) {
         {/* Right CTA Button */}
         <div className="navbar-actions">
           <button onClick={onOpenContact} className="btn-primary nav-talk-btn">
-            <Send size={15} style={{ transform: "rotate(45deg)" }} />
+            <Send size={13} style={{ transform: "rotate(45deg)" }} />
             <span>Let's Talk</span>
           </button>
 

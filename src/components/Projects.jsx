@@ -12,16 +12,11 @@ export default function Projects({ onSelectProject }) {
         <div className="projects-header-row">
           <div className="projects-title-col">
             <div className="pill-badge">
-              <span>FEATURED WORK</span>
+              <span>PROJECTS & SYSTEMS</span>
             </div>
 
             <h2 className="section-title">
-              Selected Projects
-              <span className="title-doodles">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 12C6 9 8 7 11 8M8 17C10 14 12 13 15 14" stroke="#D96A43" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </span>
+              Selected Projects & Deployments
             </h2>
           </div>
 
@@ -34,7 +29,7 @@ export default function Projects({ onSelectProject }) {
               }}
               className="view-all-link"
             >
-              <span>View All Projects</span>
+              <span>View Projects</span>
               <ArrowRight size={16} />
             </a>
           </div>

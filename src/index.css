@@ -1,5 +1,5 @@
 /* =====================================================================
-   ZAYN ALI — RESPONSIVE & FLUID DESIGN SYSTEM
+   MUHAMAD RAHMAT FADILA — RESPONSIVE & FLUID DESIGN SYSTEM
    Optimized for Mobile (320px+), Tablets, Laptops & Ultrawide Screens
    ===================================================================== */
 
@@ -58,7 +58,7 @@ html, body {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 62px;
   font-size: 16px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -81,9 +81,14 @@ body {
   padding-right: clamp(16px, 4vw, 28px);
 }
 
+.section-wrapper,
+section[id] {
+  scroll-margin-top: 62px;
+  position: relative;
+}
+
 .section-wrapper {
   padding: clamp(36px, 6vw, 64px) 0;
-  position: relative;
 }
 
 /* Typography Helpers */

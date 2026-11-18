@@ -1,34 +1,42 @@
 import React, { useState } from "react";
-import { Download, Network, Award, GraduationCap, Check } from "lucide-react";
+import { Download, Network, Award, GraduationCap, Briefcase, Check } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export default function About() {
   const { personal } = portfolioData;
-  const [downloaded, setDownloaded] = useState(false);
+  const [downloadedEn, setDownloadedEn] = useState(false);
+  const [downloadedId, setDownloadedId] = useState(false);
 
-  const handleDownloadFeedback = () => {
-    setDownloaded(true);
-    setTimeout(() => setDownloaded(false), 3000);
+  const handleDownloadEn = () => {
+    setDownloadedEn(true);
+    setTimeout(() => setDownloadedEn(false), 3000);
+  };
+
+  const handleDownloadId = () => {
+    setDownloadedId(true);
+    setTimeout(() => setDownloadedId(false), 3000);
+  };
+
+  const getStatIcon = (iconName) => {
+    switch (iconName) {
+      case "award":
+        return <Award size={20} className="stat-icon" />;
+      case "graduation":
+        return <GraduationCap size={20} className="stat-icon" />;
+      case "briefcase":
+        return <Briefcase size={20} className="stat-icon" />;
+      case "network":
+      default:
+        return <Network size={20} className="stat-icon" />;
+    }
   };
 
   return (
     <section id="about" className="section-wrapper about-section">
       <div className="container about-container">
-        {/* Left: Portrait with soft artistic frame */}
+        {/* Left: Portrait with soft artistic frame & Dual CV Download */}
         <div className="about-left">
           <div className="about-photo-wrapper">
-            {/* Subtle doodle rays */}
-            <div className="doodle-rays rays-left">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path d="M4 14H10M6 6L11 11M6 22L11 17" stroke="#141416" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="doodle-rays rays-right">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path d="M18 11L23 6M18 17L23 22" stroke="#141416" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </div>
-
             <div className="about-card-frame">
               <img
                 src={personal.aboutImage}
@@ -40,89 +48,86 @@ export default function About() {
                 }}
               />
             </div>
+            
+            {/* Dual Download Buttons - Side by Side & Aligned */}
+            <div className="about-resume-btns-row">
+              <a
+                href={personal.resumeEnUrl || "/CV-MUHAMAD-RAHMAT-FADILA-EN.pdf"}
+                download="CV-MUHAMAD_RAHMAT_FADILA-EN.pdf"
+                onClick={handleDownloadEn}
+                className="btn-resume-dual btn-resume-en"
+                title="Download CV English Version"
+              >
+                {downloadedEn ? (
+                  <>
+                    <Check size={13} />
+                    <span>Downloaded!</span>
+                  </>
+                ) : (
+                  <>
+                    <Download size={13} />
+                    <span>CV (English)</span>
+                  </>
+                )}
+              </a>
+
+              <a
+                href={personal.resumeIdUrl || "/CV-MUHAMAD-RAHMAT-FADILA-ID.pdf"}
+                download="CV-MUHAMAD_RAHMAT_FADILA-INDONESIA.pdf"
+                onClick={handleDownloadId}
+                className="btn-resume-dual btn-resume-id"
+                title="Unduh CV Bahasa Indonesia"
+              >
+                {downloadedId ? (
+                  <>
+                    <Check size={13} />
+                    <span>Terunduh!</span>
+                  </>
+                ) : (
+                  <>
+                    <Download size={13} />
+                    <span>CV (Indonesia)</span>
+                  </>
+                )}
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Center: Main Description */}
         <div className="about-center">
-          <div className="pill-badge">
-            <span>ABOUT ME</span>
+          <div className="pill-badge about-badge">
+            <span>PROFILE SUMMARY</span>
             <span className="dash"></span>
           </div>
 
           <h2 className="section-title about-title">
-            Empowering Businesses Through <br />
-            Robust IT Infrastructure
+            IT Infrastructure, Network Systems & Digital Solutions
           </h2>
 
-          <p className="about-bio-text">
-            {personal.aboutText}
-          </p>
-
-          <a
-            href={personal.resumeUrl || "/CV-MUHAMAD-RAHMAT-FADILA.pdf"}
-            download="CV-MUHAMAD_RAHMAT_FADILA.pdf"
-            onClick={handleDownloadFeedback}
-            className="btn-primary about-resume-btn"
-            style={{ textDecoration: "none" }}
-          >
-            {downloaded ? (
-              <>
-                <Check size={16} />
-                <span>CV Berhasil Diunduh!</span>
-              </>
-            ) : (
-              <>
-                <Download size={16} />
-                <span>Download CV (PDF)</span>
-              </>
-            )}
-          </a>
+          <div className="about-bio-wrap">
+            {(personal.aboutParagraphs || [personal.aboutText]).map((para, idx) => (
+              <p key={idx} className="about-bio-text">
+                {para}
+              </p>
+            ))}
+          </div>
         </div>
 
         {/* Right: Stacked Stat Cards */}
         <div className="about-right">
           <div className="stats-stack">
-            {/* Card 1: 100+ Deployments */}
-            <div className="stat-card card-mint">
-              <div className="stat-icon-box">
-                <Network size={20} className="stat-icon" />
+            {personal.stats.map((stat) => (
+              <div key={stat.id} className={`stat-card ${stat.colorClass}`}>
+                <div className="stat-icon-box">
+                  {getStatIcon(stat.icon)}
+                </div>
+                <div className="stat-text-box">
+                  <div className="stat-number">{stat.value}</div>
+                  <div className="stat-label">{stat.label}</div>
+                </div>
               </div>
-              <div className="stat-text-box">
-                <div className="stat-number">100+</div>
-                <div className="stat-label">Hardware & Network Deployments</div>
-              </div>
-            </div>
-
-            {/* Card 2: 14+ Certifications */}
-            <div className="stat-card card-peach">
-              <div className="stat-icon-box">
-                <Award size={20} className="stat-icon" />
-              </div>
-              <div className="stat-text-box">
-                <div className="stat-number">14+</div>
-                <div className="stat-label">Professional Certifications</div>
-              </div>
-            </div>
-
-            {/* Card 3: 3.58 GPA */}
-            <div className="stat-card card-sand">
-              <div className="stat-icon-box">
-                <GraduationCap size={20} className="stat-icon" />
-              </div>
-              <div className="stat-text-box">
-                <div className="stat-number">3.58</div>
-                <div className="stat-label">GPA Informatics (Unpam)</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Handwritten script annotation under stats */}
-          <div className="doodle-script about-doodle-quote">
-            <span className="quote-text">Reliability In Every Connection</span>
-            <svg className="arrow-curved" width="36" height="24" viewBox="0 0 36 24" fill="none">
-              <path d="M6 4C14 16 28 16 32 8M32 8L26 8M32 8L30 14" stroke="#D96A43" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            ))}
           </div>
         </div>
       </div>

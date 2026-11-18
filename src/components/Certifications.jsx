@@ -1,9 +1,9 @@
 import React from "react";
-import { Award, CheckCircle, ExternalLink } from "lucide-react";
+import { Award, Globe } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export default function Certifications() {
-  const { certifications } = portfolioData;
+  const { certifications, languages = [] } = portfolioData;
 
   return (
     <section id="certifications" className="section-wrapper certifications-section">
@@ -11,17 +11,15 @@ export default function Certifications() {
         {/* Section Header */}
         <div className="section-title-center">
           <div className="pill-badge">
-            <span>CREDENTIALS</span>
+            <span>ADDITIONAL INFORMATION</span>
           </div>
 
           <h2 className="section-title">
-            Licenses & Certifications
-            <span className="title-doodles">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M4 12C6 9 8 7 11 8M8 17C10 14 12 13 15 14" stroke="#D96A43" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </span>
+            Certifications & Languages
           </h2>
+          <p className="cert-section-subtitle">
+            Professional certifications and language proficiencies from the curriculum vitae
+          </p>
         </div>
 
         {/* Certifications Grid */}
@@ -36,18 +34,34 @@ export default function Certifications() {
               </div>
 
               <h3 className="cert-title">{cert.title}</h3>
+              {cert.titleEn && (
+                <p className="cert-title-en">
+                  {cert.titleEn}
+                </p>
+              )}
               <p className="cert-issuer">{cert.issuer}</p>
-
-              <div className="cert-meta-row">
-                <div className="cert-id-tag">
-                  <span className="cert-id-label">ID:</span>
-                  <span className="cert-id-val">{cert.credentialId}</span>
-                </div>
-                <span className="cert-validity">{cert.validity}</span>
-              </div>
             </div>
           ))}
         </div>
+
+        {/* Languages Banner */}
+        {languages.length > 0 && (
+          <div className="languages-banner-wrap">
+            <div className="languages-pill-banner">
+              <div className="languages-label-wrap">
+                <Globe size={18} color="#D96A43" />
+                <span>Languages:</span>
+              </div>
+              <div className="languages-items-wrap">
+                {languages.map((lang, lIdx) => (
+                  <span key={lIdx} className="language-badge-item">
+                    • {lang.name} <span className="language-level-text">({lang.level})</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

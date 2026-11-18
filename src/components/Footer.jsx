@@ -1,6 +1,6 @@
 import React from "react";
 import { portfolioData } from "../data/portfolioData";
-import { IconLinkedin, IconInstagram, IconWhatsApp, IconMail } from "./SocialIcons";
+import { IconLinkedin, IconInstagram, IconWhatsApp, IconMail, IconGithub } from "./SocialIcons";
 
 export default function Footer() {
   const { personal, socials } = portfolioData;
@@ -20,14 +20,14 @@ export default function Footer() {
           <a href="#home" className="footer-logo" onClick={(e) => { e.preventDefault(); scrollTo("home"); }}>
             {personal.brandName}
           </a>
-          <p className="footer-tagline">Designing & Maintaining Resilient IT Infrastructure.</p>
+          <p className="footer-tagline">IT Infrastructure & MIS Support | Web Development | UI/UX Design</p>
         </div>
 
         {/* Center Navigation */}
         <nav className="footer-nav">
           <button onClick={() => scrollTo("home")} className="footer-nav-link">Home</button>
           <button onClick={() => scrollTo("about")} className="footer-nav-link">About</button>
-          <button onClick={() => scrollTo("services")} className="footer-nav-link">Services</button>
+          <button onClick={() => scrollTo("services")} className="footer-nav-link">Skills</button>
           <button onClick={() => scrollTo("work")} className="footer-nav-link">Projects</button>
           <button onClick={() => scrollTo("experience")} className="footer-nav-link">Experience</button>
           <button onClick={() => scrollTo("certifications")} className="footer-nav-link">Certifications</button>
@@ -38,7 +38,7 @@ export default function Footer() {
         <div className="footer-right-col">
           <div className="footer-socials">
             <a
-              href="https://www.linkedin.com/in/muhamad-rahmat-fadila"
+              href={personal.linkedin || "https://www.linkedin.com/in/muhamad-rahmat-fadila-25ba411b2"}
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -48,14 +48,14 @@ export default function Footer() {
               <IconLinkedin size={16} />
             </a>
             <a
-              href={personal.instagram || "https://www.instagram.com/mrahmatfadila"}
+              href={personal.github || "https://github.com/mrahmatfadila"}
               target="_blank"
               rel="noreferrer"
-              aria-label="Instagram"
-              className="footer-social-btn footer-social-instagram"
-              title="Instagram Profile"
+              aria-label="GitHub"
+              className="footer-social-btn footer-social-github"
+              title="GitHub Profile"
             >
-              <IconInstagram size={16} />
+              <IconGithub size={16} />
             </a>
             <a
               href={personal.whatsappUrl || `https://wa.me/${personal.whatsappNumber}`}

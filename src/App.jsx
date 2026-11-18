@@ -3,7 +3,6 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
-import Projects from "./components/Projects";
 import Certifications from "./components/Certifications";
 import Experience from "./components/Experience";
 import CtaBanner from "./components/CtaBanner";
@@ -17,7 +16,7 @@ export default function App() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedService, setSelectedService] = useState("Network & SysAdmin");
+  const [selectedService, setSelectedService] = useState("IT Support & Infrastructure");
 
   const handleSelectService = (service) => {
     if (service && service.title) {
@@ -38,8 +37,10 @@ export default function App() {
           onOpenContact={() => setIsContactOpen(true)}
         />
         <About />
-        <Services onSelectService={handleSelectService} />
-        <Projects onSelectProject={(project) => setSelectedProject(project)} />
+        <Services
+          onSelectService={handleSelectService}
+          onSelectProject={(project) => setSelectedProject(project)}
+        />
         <Experience />
         <Certifications />
         <CtaBanner onOpenContact={() => setIsContactOpen(true)} />

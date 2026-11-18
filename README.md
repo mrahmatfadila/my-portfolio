@@ -48,5 +48,5 @@ npm run dev
 ## 📬 Kontak & Informasi
 - **Email:** [mrahmatfadila@gmail.com](mailto:mrahmatfadila@gmail.com)
 - **WhatsApp:** [+62 813-8895-4369](https://wa.me/6281388954369)
-- **LinkedIn:** [Muhamad Rahmat Fadila](https://www.linkedin.com/in/muhamad-rahmat-fadila)
+- **LinkedIn:** [Muhamad Rahmat Fadila](https://www.linkedin.com/in/muhamad-rahmat-fadila-25ba411b2)
 - **GitHub:** [mrahmatfadila](https://github.com/mrahmatfadila)
